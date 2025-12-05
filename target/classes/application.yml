@@ -1,0 +1,38 @@
+server:
+  port: 7000
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: notification-service
+  
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: softcode20246@gmail.com
+    password: lwwo qijq yuag kscf
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+        transport:
+          protocol: smtp
+    test-connection: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    com.example.notification: DEBUG
+    org.springframework.mail: DEBUG
